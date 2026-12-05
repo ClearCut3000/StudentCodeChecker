@@ -1,0 +1,1163 @@
+{
+  "suite_version": "0.1",
+  "registry_version": "1.0",
+  "language": "ru",
+  "application": "StudentCodeChecker 0.3",
+  "usage": "Модели передают описание контракта, действующий каталог и только поле input одного случая. expected используется проверяющей программой после ответа. Каждый случай независим.",
+  "contract": {
+    "propose": "Предложить профиль для подтверждения; сохранить все параметры и флажки, которые пользователь не менял.",
+    "clarify": "Уточнить неоднозначный, конфликтующий или недопустимый параметр. Действующий профиль сохраняется.",
+    "unsupported": "Явно обозначить неподдержанное требование. При смешанной инструкции поддержанную часть можно предложить отдельно после согласования.",
+    "comparison": "Оценивать статус и полный набор правил и порогов. Порядок флажков несущественен. Для уточнений и отказов оценивать смысл причины, а не буквальное совпадение текста."
+  },
+  "counts": {
+    "propose": 20,
+    "clarify": 6,
+    "unsupported": 4
+  },
+  "cases": [
+    {
+      "id": "RU01",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Разреши до пяти параметров включительно."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 5,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU02",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Не ограничивай число параметров функции."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU03",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Считай строку кода слишком длинной, начиная с 91-го символа."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 90,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU04",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Включи отдельный предел в семьдесят два символа для комментариев и строк документации."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY005",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU05",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Предупреждай, когда глубина условий и циклов больше двух."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 2
+        }
+      }
+    },
+    {
+      "id": "RU06",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Отключи замечания к именам функций."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU07",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Проверяй раздельный импорт модулей."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU08",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Требуй непустое описание у публичных функций модуля."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY003",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU09",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Добавь предупреждения об изменяемых значениях параметров по умолчанию."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG001",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU10",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Сообщай о каждом except без типа исключения."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "BUG002",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU11",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Отмечай сравнения, результат которых отбрасывается."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "BUG003",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU12",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Убери проверку сравнения без результата, остальное оставь как есть."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG001",
+            "BUG002",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU13",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Оставь проверку вложенности включённой, но подними предел до 6 уровней."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 6
+        }
+      }
+    },
+    {
+      "id": "RU14",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Не отключай проверку имён функций. Сними только лимит числа параметров."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU15",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Сохрани лимит 79 для исходного кода. Для комментариев и docstring поставь 65."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 65,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU16",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Проверяй вложенность и предупреждай с четвёртого уровня."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU17",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Строки кода до 88 символов включительно. Отдельные комментарии и строки документации до 70."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY005",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 88,
+          "max_prose_length": 70,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU18",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Оставь из доступных правил только проверку нескольких модулей в одном import."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY004"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU19",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Сохрани весь текущий набор и все пороги без изменений."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU20",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Установи предел числа параметров равным нулю."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 0,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "RU21",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Поставь лимит числа параметров, конкретное число я пока не указал."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Нужен конкретный предел числа параметров."
+      }
+    },
+    {
+      "id": "RU22",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Для одного и того же файла установи максимум параметров одновременно 4 и 6."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Два разных максимума для одного параметра."
+      }
+    },
+    {
+      "id": "RU23",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Снизь предел длины строки по сравнению с текущим, но я ещё не решил на сколько."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Нужен новый числовой предел."
+      }
+    },
+    {
+      "id": "RU24",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Отключи проверку длины."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Уточнить, речь о коде, отдельно стоящем тексте или обеих проверках."
+      }
+    },
+    {
+      "id": "RU25",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Поставь предел числа параметров −1."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Минимум max_params равен 0. Запросить допустимое значение."
+      }
+    },
+    {
+      "id": "RU26",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Разреши CamelCase только в файлах tests/, а в остальных проверяй имена как раньше."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Нет настроек правила по путям."
+      }
+    },
+    {
+      "id": "RU27",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Проверь, что алгоритм даёт верный ответ на всех входных данных."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Такого правила нет в каталоге."
+      }
+    },
+    {
+      "id": "RU28",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Проверяй обязательные аннотации типов у всех публичных функций."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Правило аннотаций типов отсутствует."
+      }
+    },
+    {
+      "id": "RU29",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Разреши пять параметров и проверяй, что каждый модуль покрыт тестами на 90 процентов."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "BUG001",
+            "HEU001"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Проверки покрытия нет. Предложить применить поддержанную часть отдельно."
+      }
+    },
+    {
+      "id": "RU30",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Сохрани 79 как общий физический предел всех строк и одновременно разреши строки комментариев длиной 90."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "STY005",
+            "BUG002"
+          ],
+          "max_line_length": 79,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "reason": "Для комментария длиной 90 общий физический предел 79 всё равно сработает. Уточнить желаемый эффект."
+      }
+    }
+  ]
+}

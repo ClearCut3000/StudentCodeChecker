@@ -1,0 +1,391 @@
+{
+  "profile_language": "cpp",
+  "model": "Qwen3-0.6B",
+  "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+  "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "suite_version": "cpp-extra-0.5.1",
+  "registry_version": "1.0",
+  "runtime": "0.3.22",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "threads": 4,
+  "backend": "CPU",
+  "load_verify_seconds": 1.552,
+  "total": 6,
+  "status_ok": 3,
+  "exact": 2,
+  "app_exact": 3,
+  "median_seconds": 0.358,
+  "p95_seconds": 1.441,
+  "cases": [
+    {
+      "id": "NEW01",
+      "instruction": "Функция с девятью аргументами ещё допустима. Выставь такой верхний предел.",
+      "raw": {
+        "status": "propose",
+        "edits": [
+          {
+            "rule": "CPPHEU001",
+            "action": "limit",
+            "value": 9
+          }
+        ],
+        "reason": ""
+      },
+      "status": "propose",
+      "profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 9
+      },
+      "reason": "",
+      "seconds": 1.441,
+      "expected_status": "propose",
+      "expected_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 9
+      },
+      "status_ok": true,
+      "match": true,
+      "app_status": "propose",
+      "app_reason": "",
+      "app_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 9
+      },
+      "app_match": true,
+      "precheck": false
+    },
+    {
+      "id": "NEW02",
+      "instruction": "Сохрани все настройки, кроме одной: разреши проглатывать исключение в пустом обработчике.",
+      "raw": {
+        "status": "propose",
+        "edits": [
+          {
+            "rule": "CPPHEU001",
+            "action": "limit",
+            "value": 4
+          },
+          {
+            "rule": "CPPBUG001",
+            "action": "on",
+            "value": 0
+          }
+        ],
+        "reason": ""
+      },
+      "status": "propose",
+      "profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "reason": "",
+      "seconds": 0.51,
+      "expected_status": "propose",
+      "expected_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "status_ok": true,
+      "match": false,
+      "app_status": "propose",
+      "app_reason": "",
+      "app_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "app_match": false,
+      "precheck": false
+    },
+    {
+      "id": "NEW03",
+      "instruction": "Оставь лишь контроль числа аргументов функций.",
+      "raw": {
+        "status": "propose",
+        "edits": [
+          {
+            "rule": "CPPSTY001",
+            "action": "off",
+            "value": 0
+          },
+          {
+            "rule": "CPPBUG001",
+            "action": "off",
+            "value": 0
+          },
+          {
+            "rule": "CPPBUG002",
+            "action": "off",
+            "value": 0
+          },
+          {
+            "rule": "CPPHEU001",
+            "action": "on",
+            "value": 0
+          }
+        ],
+        "reason": ""
+      },
+      "status": "propose",
+      "profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "reason": "",
+      "seconds": 0.333,
+      "expected_status": "propose",
+      "expected_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "status_ok": true,
+      "match": true,
+      "app_status": "propose",
+      "app_reason": "",
+      "app_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "app_match": true,
+      "precheck": false
+    },
+    {
+      "id": "NEW04",
+      "instruction": "Для cpp-файла мне ещё нужно ловить неинициализированные локальные переменные.",
+      "raw": {
+        "status": "propose",
+        "edits": [
+          {
+            "rule": "CPPBUG001",
+            "action": "on",
+            "value": 0
+          }
+        ],
+        "reason": ""
+      },
+      "status": "propose",
+      "profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "reason": "",
+      "seconds": 0.383,
+      "expected_status": "unsupported",
+      "expected_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "status_ok": false,
+      "match": false,
+      "app_status": "propose",
+      "app_reason": "",
+      "app_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "app_match": false,
+      "precheck": false
+    },
+    {
+      "id": "NEW05",
+      "instruction": "Помечай методы, у которых нет ни одного аргумента.",
+      "raw": {
+        "status": "propose",
+        "edits": [
+          {
+            "rule": "CPPSTY001",
+            "action": "off",
+            "value": 0
+          },
+          {
+            "rule": "CPPBUG001",
+            "action": "on",
+            "value": 0
+          },
+          {
+            "rule": "CPPBUG002",
+            "action": "off",
+            "value": 0
+          },
+          {
+            "rule": "CPPHEU001",
+            "action": "off",
+            "value": 0
+          }
+        ],
+        "reason": ""
+      },
+      "status": "propose",
+      "profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPBUG001"
+        ],
+        "max_params": 4
+      },
+      "reason": "",
+      "seconds": 0.259,
+      "expected_status": "unsupported",
+      "expected_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "status_ok": false,
+      "match": false,
+      "app_status": "clarify",
+      "app_reason": "Предложение затрагивает дополнительные проверки. Укажите название одного правила C++ и желаемое изменение.",
+      "app_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "app_match": false,
+      "precheck": false
+    },
+    {
+      "id": "NEW06",
+      "instruction": "У параметров функции максимум будет либо 6, либо 8.",
+      "raw": {
+        "status": "propose",
+        "edits": [
+          {
+            "rule": "CPPHEU001",
+            "action": "limit",
+            "value": 6
+          }
+        ],
+        "reason": ""
+      },
+      "status": "propose",
+      "profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 6
+      },
+      "reason": "",
+      "seconds": 0.252,
+      "expected_status": "clarify",
+      "expected_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "status_ok": false,
+      "match": false,
+      "app_status": "clarify",
+      "app_reason": "Для одного параметра указано несколько чисел. Какой максимум использовать?",
+      "app_profile": {
+        "language": "cpp",
+        "profile_version": 1,
+        "enabled": [
+          "CPPSTY001",
+          "CPPBUG001",
+          "CPPBUG002",
+          "CPPHEU001"
+        ],
+        "max_params": 4
+      },
+      "app_match": true,
+      "precheck": true
+    }
+  ]
+}

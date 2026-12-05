@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Проверка кода</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{font:16px/1.55 system-ui,sans-serif;color:#172830;margin:3rem auto;max-width:56rem;padding:0 1.2rem;overflow-wrap:anywhere}h1{line-height:1.2}h2{margin-top:2rem}li{margin:.7rem 0}small{color:#35505a}code{background:#eef4f2;padding:.1em .4em}article{border-top:1px solid #cedbd8}</style>
+<main><h1>Результаты проверки кода</h1>
+<p>Файлов: 1 · Замечаний: 4</p>
+<small>C++ · Ядро 0.5.2 · Реестр 1.1 · Формат профиля 1 · Профиль 53548e1a076e</small>
+<p>Правила: CPPSTY001, CPPBUG001, CPPBUG002, CPPBUG003, CPPHEU001.</p>
+<div><code>CPPSTY001</code> Переход goto · <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Res-goto">C++ Core Guidelines · ES.76</a></div>
+<div><code>CPPBUG001</code> Пустой обработчик catch · Учебная проверка</div>
+<div><code>CPPBUG002</code> Пустой оператор в теле цикла · <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Res-empty">C++ Core Guidelines · ES.85</a></div>
+<div><code>CPPBUG003</code> Ключевое слово в имени макроса · <a href="https://timsong-cpp.github.io/cppwp/n4659/macro.names">C++17 · [macro.names]</a></div>
+<div><code>CPPHEU001</code> Число параметров · Настройка преподавателя · Параметров: 4</div>
+<article><h2>example.cpp</h2>
+<ol>
+<li><small>Строка 2 · <code>CPPHEU001</code> · Эвристика</small><br><strong>Параметров в определении: 5. Допустимо: 4.</strong><br>Проверьте интерфейс функции или измените учебный лимит.</li>
+<li><small>Строка 3 · <code>CPPBUG002</code> · Потенциальный баг</small><br><strong>Тело цикла состоит из точки с запятой.</strong><br>Проверьте, должен ли следующий оператор входить в цикл.</li>
+<li><small>Строка 6 · <code>CPPBUG001</code> · Потенциальный баг</small><br><strong>Обработчик catch не выполняет инструкций.</strong><br>Уточните, допустимо ли игнорировать исключение.</li>
+<li><small>Строка 8 · <code>CPPSTY001</code> · Стиль</small><br><strong>Явный переход goto.</strong><br>Проверьте, можно ли выразить переход обычной структурой управления.</li>
+</ol>
+</article>
+</main></html>

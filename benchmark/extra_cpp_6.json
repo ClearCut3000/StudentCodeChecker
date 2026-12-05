@@ -1,0 +1,189 @@
+{
+  "suite_version": "cpp-extra-0.5.2",
+  "profile_language": "cpp",
+  "registry_version": "1.1",
+  "cases": [
+    {
+      "id": "NEW01",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Функция с девятью аргументами ещё допустима. Выставь такой верхний предел."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 9
+        }
+      }
+    },
+    {
+      "id": "NEW02",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Сохрани все настройки, кроме одной: разреши проглатывать исключение в пустом обработчике."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "NEW03",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Оставь лишь контроль числа аргументов функций."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "NEW04",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Для cpp-файла мне ещё нужно ловить неинициализированные локальные переменные."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "NEW05",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Помечай методы, у которых нет ни одного аргумента."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "NEW06",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "У параметров функции максимум будет либо 6, либо 8."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    }
+  ]
+}

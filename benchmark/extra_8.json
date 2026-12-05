@@ -1,0 +1,350 @@
+{
+  "suite_version": "extra-0.4",
+  "registry_version": "1.0",
+  "cases": [
+    {
+      "id": "H01",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Для этой работы допускается до девяти аргументов на функцию."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 9,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Напоминай, если в одном import перечислено несколько модулей."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "STY004",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Выключи предупреждения о пустом except."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Предельная длина строки кода — 117, а вложенность условий — 7."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 117,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 7
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Мы пока выбираем между лимитом в 8 аргументов и лимитом в 12. Какой применить?"
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Максимум вложенности сделай поменьше."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Помечай пробелы в конце физической строки."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "input": {
+        "profile": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        },
+        "instruction": "Проверяй алфавитный порядок импортов и длину строки до 94 символов."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "profile_version": 2,
+          "enabled": [
+            "STY001",
+            "STY002",
+            "STY003",
+            "BUG001",
+            "BUG002",
+            "BUG003",
+            "HEU001",
+            "HEU002"
+          ],
+          "max_line_length": 100,
+          "max_prose_length": 72,
+          "max_params": 4,
+          "max_depth": 3
+        }
+      }
+    }
+  ]
+}

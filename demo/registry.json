@@ -1,0 +1,176 @@
+{
+  "registry_version": "1.0",
+  "rules": [
+    {
+      "id": "STY001",
+      "title": "Имена функций",
+      "category": "Стиль",
+      "language": "python",
+      "basis": "PEP 8",
+      "url": "https://peps.python.org/pep-0008/#function-and-variable-names",
+      "scope": "Прописные буквы в ASCII-именах функций и методов. У подклассов учитывайте контракт API.",
+      "presets": [
+        "basic",
+        "course",
+        "pep",
+        "all"
+      ],
+      "parameter": null
+    },
+    {
+      "id": "STY002",
+      "title": "Длина строки",
+      "category": "Стиль",
+      "language": "python",
+      "basis": "PEP 8",
+      "url": "https://peps.python.org/pep-0008/#maximum-line-length",
+      "scope": "Физические строки в символах, включая отступ. Профиль PEP использует 79, учебный — 100.",
+      "presets": [
+        "course",
+        "pep",
+        "all"
+      ],
+      "parameter": {
+        "key": "max_line_length",
+        "label": "Символов в строке",
+        "minimum": 1,
+        "default": 100,
+        "community_default": 79
+      }
+    },
+    {
+      "id": "STY003",
+      "title": "Документация функций",
+      "category": "Стиль",
+      "language": "python",
+      "basis": "PEP 257",
+      "url": "https://peps.python.org/pep-0257/#what-is-a-docstring",
+      "scope": "Непустая строка документации у функций непосредственно в теле модуля с именем без начального подчёркивания.",
+      "presets": [
+        "course",
+        "pep",
+        "all"
+      ],
+      "parameter": null
+    },
+    {
+      "id": "STY004",
+      "title": "Импорт модулей",
+      "category": "Стиль",
+      "language": "python",
+      "basis": "PEP 8",
+      "url": "https://peps.python.org/pep-0008/#imports",
+      "scope": "Несколько модулей в одном import. Форма from … import a, b допустима.",
+      "presets": [
+        "pep",
+        "all"
+      ],
+      "parameter": null
+    },
+    {
+      "id": "STY005",
+      "title": "Длина строки текста",
+      "category": "Стиль",
+      "language": "python",
+      "basis": "PEP 8",
+      "url": "https://peps.python.org/pep-0008/#maximum-line-length",
+      "scope": "Отдельные строки комментариев и строк документации. Встроенные комментарии относятся к строке кода.",
+      "presets": [
+        "pep",
+        "all"
+      ],
+      "parameter": {
+        "key": "max_prose_length",
+        "label": "Символов в тексте",
+        "minimum": 1,
+        "default": 72,
+        "community_default": null
+      }
+    },
+    {
+      "id": "BUG001",
+      "title": "Изменяемый аргумент",
+      "category": "Потенциальный баг",
+      "language": "python",
+      "basis": "Семантика Python",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+      "scope": "Литералы и включения list, dict, set, а также прямые вызовы этих имён. При явном связывании имени где-либо в файле или import * проверка конструктора пропускается. Вложенные в кортеж коллекции и псевдонимы вне проверки.",
+      "presets": [
+        "basic",
+        "course",
+        "all"
+      ],
+      "parameter": null
+    },
+    {
+      "id": "BUG002",
+      "title": "Перехват всех исключений",
+      "category": "Потенциальный баг",
+      "language": "python",
+      "basis": "PEP 8",
+      "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+      "scope": "except без типа. Обработчики с журналированием или повторным raise требуют оценки намерения.",
+      "presets": [
+        "course",
+        "pep",
+        "all"
+      ],
+      "parameter": null
+    },
+    {
+      "id": "BUG003",
+      "title": "Сравнение без результата",
+      "category": "Потенциальный баг",
+      "language": "python",
+      "basis": "Практика статического анализа",
+      "url": "https://docs.astral.sh/ruff/rules/useless-comparison/",
+      "scope": "Сравнение отдельной инструкцией в .py. Анализатор сообщает, что результат отбрасывается.",
+      "presets": [
+        "course",
+        "all"
+      ],
+      "parameter": null
+    },
+    {
+      "id": "HEU001",
+      "title": "Число параметров",
+      "category": "Эвристика",
+      "language": "python",
+      "basis": "Настройка преподавателя",
+      "url": null,
+      "scope": "Каждый параметр учитывается один раз. У методов пропускается начальный self или cls, кроме явного @staticmethod.",
+      "presets": [
+        "basic",
+        "course",
+        "all"
+      ],
+      "parameter": {
+        "key": "max_params",
+        "label": "Параметров",
+        "minimum": 0,
+        "default": 4,
+        "community_default": null
+      }
+    },
+    {
+      "id": "HEU002",
+      "title": "Вложенность условий и циклов",
+      "category": "Эвристика",
+      "language": "python",
+      "basis": "Настройка преподавателя",
+      "url": null,
+      "scope": "Максимальная глубина if, for, async for и while в функции. Ветвь elif сохраняет уровень.",
+      "presets": [
+        "course",
+        "all"
+      ],
+      "parameter": {
+        "key": "max_depth",
+        "label": "Уровней вложенности",
+        "minimum": 0,
+        "default": 3,
+        "community_default": null
+      }
+    }
+  ]
+}

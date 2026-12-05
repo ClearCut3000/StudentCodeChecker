@@ -1,0 +1,17 @@
+{
+  "profile_version": 2,
+  "enabled": [
+    "STY001",
+    "STY002",
+    "STY003",
+    "BUG001",
+    "BUG002",
+    "BUG003",
+    "HEU001",
+    "HEU002"
+  ],
+  "max_line_length": 100,
+  "max_prose_length": 72,
+  "max_params": 4,
+  "max_depth": 3
+}

@@ -1,0 +1,480 @@
+{
+  "suite_version": "cpp-0.5.2",
+  "registry_version": "1.1",
+  "profile_language": "cpp",
+  "cases": [
+    {
+      "id": "CPP01",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Разреши до пяти параметров функции включительно."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 5
+        }
+      }
+    },
+    {
+      "id": "CPP02",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "В этом задании переходы goto разрешены. Отключи предупреждение о них."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP03",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG001",
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Сообщай о безусловном переходе goto."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP04",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Пока отключи сообщения о пустом блоке catch."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP05",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [],
+          "max_params": 4
+        },
+        "instruction": "Отмечай точку с запятой вместо тела цикла while или for."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP06",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Оставь только проверку пустых обработчиков исключений."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP07",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Начинай предупреждать с седьмого параметра."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 6
+        }
+      }
+    },
+    {
+      "id": "CPP08",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG001",
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Проверяй goto и функции с числом параметров больше 3."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 3
+        }
+      }
+    },
+    {
+      "id": "CPP09",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Не ограничивай количество параметров функций и методов."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP10",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Отмечай методы без параметров."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP11",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Проверяй соблюдение PEP 8 и длину строк."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP12",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG001",
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Находи утечки памяти и проверяй goto."
+      },
+      "expected": {
+        "status": "unsupported",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPBUG001",
+            "CPPBUG002"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP13",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Установи лимит параметров, число я пока не выбрал."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP14",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Сделай для параметров одновременно два максимума: 3 и 7."
+      },
+      "expected": {
+        "status": "clarify",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    },
+    {
+      "id": "CPP15",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Максимум параметров 0"
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 0
+        }
+      }
+    },
+    {
+      "id": "CPP16",
+      "input": {
+        "profile": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        },
+        "instruction": "Ничего не меняй в действующих проверках."
+      },
+      "expected": {
+        "status": "propose",
+        "profile_after_confirmation": {
+          "language": "cpp",
+          "profile_version": 1,
+          "enabled": [
+            "CPPSTY001",
+            "CPPBUG001",
+            "CPPBUG002",
+            "CPPHEU001"
+          ],
+          "max_params": 4
+        }
+      }
+    }
+  ]
+}
